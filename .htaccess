@@ -1,0 +1,23 @@
+Options -Indexes
+DirectoryIndex sigap.html
+
+# Put the application behind HTTPS when a host-level HTTPS redirect is not available.
+# This rule is intentionally opt-in to avoid redirect loops on staging/proxy hosts.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{ENV:SIGAP_FORCE_HTTPS} =1
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<FilesMatch "(^\.|\.sql$|\.log$|\.bak$|\.zip$|^(README\.md|config\.php|config\.example\.php|create_admin\.php|migrate_cwe\.php|repair_cwe_legacy_owners\.php)$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+</IfModule>

@@ -1,0 +1,5 @@
+Options -Indexes
+
+<FilesMatch "^(config|config\.example|config\.private|config\.private\.example|bootstrap)\.php$">
+  Require all denied
+</FilesMatch>

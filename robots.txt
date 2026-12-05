@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Authentication and API pages are application endpoints, not public content.
+Disallow: /api/

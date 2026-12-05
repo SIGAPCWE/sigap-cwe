@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#185ADB">
+  <meta name="description" content="SIGAP - sistem pengajuan dan pengelolaan seragam mahasiswa Politeknik Kelapa Sawit Citra Widya Edukasi.">
+  <meta name="robots" content="index,follow">
+  <meta name="referrer" content="same-origin">
+  <link rel="icon" type="image/jpeg" href="logo-sigap.jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.3.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+  <title>SIGAP — Sistem Pengambilan Seragam</title>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="M3 8v9l9 5 9-5V8"></path><path d="M12 13v9"></path></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m15 5 4 4"></path><path d="m4 20 4.5-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Z"></path></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M9 6h11"></path><path d="M9 12h11"></path><path d="M9 18h11"></path><path d="m3 6 1 1 2-2"></path><path d="m3 12 1 1 2-2"></path><path d="m3 18 1 1 2-2"></path></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></symbol>
+  </svg>
+  <section class="auth-screen" id="auth-screen" aria-labelledby="login-title">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img class="auth-logo" src="logo-sigap.jpeg" alt="Logo SIGAP">
+        <div>
+          <strong id="login-title">SIGAP</strong>
+          <span>POLITEKNIK KELAPA SAWIT CWE</span>
+        </div>
+      </div>
+      <div class="auth-body">
+        <div class="auth-switch" role="group" aria-label="Jenis login">
+          <button class="auth-option active" type="button" data-login-role="mahasiswa" aria-pressed="true">Login Mahasiswa</button>
+          <button class="auth-option" type="button" data-login-role="admin" aria-pressed="false">Login Admin</button>
+        </div>
+        <form class="auth-form" id="login-form">
+          <div class="field">
+            <label for="login-username" id="login-username-label">NIM</label>
+            <input id="login-username" name="username" placeholder="Masukkan NIM" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+          </div>
+          <div class="auth-message" id="auth-message" role="alert"></div>
+          <button class="button button-primary submit-button" type="submit">Masuk <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button>
+        </form>
+        <button class="auth-register-link" id="register-toggle" type="button" hidden>Belum punya akun? Daftar mahasiswa</button>
+        <p class="auth-register-link" id="register-notice" hidden>Akun mahasiswa dibuat oleh Admin Logistik. Hubungi admin kampus untuk mendapatkan akses.</p>
+        <form class="auth-form" id="register-form" hidden>
+          <div class="field">
+            <label for="register-nim">NIM</label>
+            <input id="register-nim" name="nim" maxlength="20" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="register-name">Nama lengkap</label>
+            <input id="register-name" name="name" maxlength="100" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="register-program">Jurusan</label>
+            <select id="register-program" name="program" required>
+              <option value="" disabled selected>Pilih program studi</option>
+              <option value="Teknologi Rekayasa Perangkat Lunak">Teknologi Rekayasa Perangkat Lunak</option>
+              <option value="Budidaya Perkebunan Kelapa Sawit">Budidaya Perkebunan Kelapa Sawit</option>
+              <option value="Teknologi Pengolahan Hasil Perkebunan">Teknologi Pengolahan Hasil Perkebunan</option>
+              <option value="Teknologi Produksi Tanaman Perkebunan">Teknologi Produksi Tanaman Perkebunan</option>
+              <option value="Manajemen Logistik">Manajemen Logistik</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="register-class">Kelas</label>
+            <input id="register-class" name="class" maxlength="20" placeholder="Contoh: TRPL 25 B" required>
+          </div>
+          <div class="field">
+            <label for="register-cohort">Angkatan</label>
+            <input id="register-cohort" name="cohort" inputmode="numeric" pattern="(19|20|21)[0-9]{2}" maxlength="4" placeholder="Contoh: 2025" required>
+          </div>
+          <div class="field">
+            <label for="register-gender">Jenis kelamin</label>
+            <select id="register-gender" name="gender" required>
+              <option value="" disabled selected>Pilih jenis kelamin</option>
+              <option value="L">Laki-laki</option><option value="P">Perempuan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="register-password">Password (minimal 8 karakter)</label>
+            <input id="register-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+          </div>
+          <div class="auth-message" id="register-message" role="alert"></div>
+          <button class="button button-primary submit-button" type="submit">Buat akun <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button>
+          <button class="auth-register-link" id="login-toggle" type="button">Kembali ke login</button>
+        </form>
+        <div class="auth-preferences">
+          <button class="sound-toggle" type="button" data-sound-toggle aria-label="Suara notifikasi" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+              <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path class="sound-waves" d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+              <path class="sound-muted-mark" d="m16 9 5 6m0-6-5 6"></path>
+            </svg>
+            <span data-sound-label>Suara aktif</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell">
+    <header class="topbar">
+      <nav class="nav wrap" aria-label="Navigasi utama">
+        <a class="brand" href="#" aria-label="SIGAP beranda">
+          <img class="brand-mark" src="logo-sigap.jpeg" alt="Logo SIGAP">
+          <span>SIGAP<small>POLITEKNIK KELAPA SAWIT CWE</small></span>
+        </a>
+        <div class="nav-links">
+          <a class="student-only" href="#cara-kerja">Cara Kerja</a>
+          <a class="student-only" href="#pengajuan">Data Mahasiswa</a>
+          <a class="admin-only admin-nav-link" id="admin-nav-link" href="#admin-dashboard" hidden>Pengajuan</a>
+          <a class="admin-only admin-nav-link" href="#admin-master" hidden>Data Master</a>
+          <a class="admin-only admin-nav-link" href="#admin-reports" hidden>Laporan</a>
+          <a class="nav-cta student-only" href="#pengajuan">Ajukan Seragam <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a>
+          <button class="sound-toggle" type="button" data-sound-toggle aria-label="Suara notifikasi" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+              <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path class="sound-waves" d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+              <path class="sound-muted-mark" d="m16 9 5 6m0-6-5 6"></path>
+            </svg>
+            <span data-sound-label>Suara aktif</span>
+          </button>
+          <button class="logout-button" id="logout-button" type="button">Keluar</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="hero student-only" aria-labelledby="hero-title">
+          <div class="hero-content">
+            <h1 id="hero-title">Seragam siap,<br><span>aktivitas lancar.</span></h1>
+            <p class="hero-copy">Ajukan dan pantau pengambilan seragam kampus berdasarkan kuota mahasiswa dan stok gudang yang tersedia.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#pengajuan">Mulai Pengajuan <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></a>
+              <a class="button button-light" href="#lacak">Lacak Pengajuan</a>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="shirt">
+              <img class="shirt-photo" src="foto-seragam.jpeg" alt="Mahasiswa mengenakan seragam kampus">
+            </div>
+            <div class="shirt-tag"><span class="tag-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-check"></use></svg></span><span><b>Kuota &amp; stok terverifikasi</b>Informasi persediaan terkini</span></div>
+          </div>
+        </section>
+
+        <section class="stats student-only" aria-label="Keunggulan SIGAP">
+          <div class="stat"><span class="stat-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-clock"></use></svg></span><div><strong>Hemat waktu</strong><span>Ajukan tanpa antre panjang</span></div></div>
+          <div class="stat"><span class="stat-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-check"></use></svg></span><div><strong>Status transparan</strong><span>Pantau proses pengajuanmu</span></div></div>
+          <div class="stat"><span class="stat-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-box"></use></svg></span><div><strong>Stok terpantau</strong><span>Pilih ukuran yang tersedia</span></div></div>
+        </section>
+
+        <section class="card dashboard admin-only" id="admin-dashboard" aria-labelledby="admin-dashboard-title">
+          <div class="dashboard-head">
+            <div>
+              <h2 id="admin-dashboard-title">Kelola pengajuan</h2>
+              <p class="dashboard-welcome" id="admin-welcome"></p>
+            </div>
+            <button class="table-action" id="refresh-admin" type="button">Segarkan</button>
+          </div>
+          <div class="admin-summary" aria-label="Ringkasan pengajuan">
+            <div class="summary-card"><span>Stok tersedia</span><strong id="admin-stock-total">0</strong></div>
+            <div class="summary-card pending"><span>Menunggu verifikasi</span><strong id="admin-count-waiting">0</strong></div>
+            <div class="summary-card ready"><span>Disetujui</span><strong id="admin-count-ready">0</strong></div>
+            <div class="summary-card completed"><span>Diserahkan</span><strong id="admin-count-completed">0</strong></div>
+            <div class="summary-card"><span>Stok menipis (&lt; 5)</span><strong id="admin-low-stock-count">0</strong></div>
+          </div>
+          <div class="table-wrap" id="admin-table"></div>
+        </section>
+
+        <section class="card admin-only admin-module" id="admin-master" aria-labelledby="admin-master-title">
+          <div class="dashboard-head">
+            <div>
+              <h2 id="admin-master-title">Data master</h2>
+            </div>
+            <button class="table-action" id="refresh-master" type="button">Segarkan data</button>
+          </div>
+          <div class="master-grid">
+            <form class="card master-form" id="student-master-form">
+              <h3>Mahasiswa</h3>
+              <input type="hidden" name="id">
+              <div class="field-grid">
+                <label>NIM<input name="nim" maxlength="20" required></label>
+                <label>Nama<input name="name" maxlength="100" required></label>
+                <label>Jurusan<input name="program" maxlength="100" required></label>
+                <label>Kelas<input name="class" maxlength="20" required></label>
+                <label>Angkatan<input name="cohort" inputmode="numeric" pattern="(19|20|21)[0-9]{2}" maxlength="4" required></label>
+                <label>Jenis kelamin
+                  <select name="gender" required><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
+                </label>
+                <label>Password baru<input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password"></label>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Simpan mahasiswa</button>
+                <button class="table-action" type="reset">Bersihkan</button>
+              </div>
+              <div class="form-message" id="student-master-message" role="status"></div>
+            </form>
+
+            <form class="card master-form" id="uniform-master-form">
+              <h3>Seragam</h3>
+              <input type="hidden" name="id">
+              <div class="field-grid">
+                <label>Nama seragam<input name="name" maxlength="100" required></label>
+                <label>Jenis seragam<input name="type" maxlength="50" required></label>
+                <label>Untuk
+                  <select name="gender" required>
+                    <option value="Unisex">Semua mahasiswa</option>
+                    <option value="L">Laki-laki</option>
+                    <option value="P">Perempuan</option>
+                  </select>
+                </label>
+                <label class="field-full">Deskripsi<textarea name="description" maxlength="2000" rows="3"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Simpan seragam</button>
+                <button class="table-action" type="reset">Bersihkan</button>
+              </div>
+              <div class="form-message" id="uniform-master-message" role="status"></div>
+            </form>
+
+            <form class="card master-form" id="student-import-form">
+              <h3>Impor mahasiswa (CSV / Excel)</h3>
+              <p>Header wajib: nim, nama_mahasiswa, jurusan, kelas, angkatan, jenis_kelamin, password.</p>
+              <label>Berkas .csv atau .xlsx<input name="file" type="file" accept=".csv,.xlsx" required></label>
+              <button class="button button-primary" type="submit">Impor mahasiswa</button>
+              <div class="form-message" id="student-import-message" role="status"></div>
+            </form>
+
+            <form class="card master-form" id="quota-bulk-form">
+              <h3>Generate kuota massal</h3>
+              <div class="field-grid">
+                <label>Jurusan (opsional)<input name="program" maxlength="100"></label>
+                <label>Kelas (opsional)<input name="class" maxlength="20"></label>
+                <label>Angkatan (opsional)<input name="cohort" maxlength="4" pattern="(19|20|21)[0-9]{2}"></label>
+                <label>Seragam<select name="uniformId" id="bulk-quota-uniform" required></select></label>
+                <label>Kuota per mahasiswa<input name="total" type="number" min="1" value="1" required></label>
+                <label>Tahun ajaran<input name="year" id="bulk-quota-year" pattern="[0-9]{4}/[0-9]{4}" required></label>
+              </div>
+              <button class="button button-primary" type="submit">Buat kuota massal</button>
+              <div class="form-message" id="quota-bulk-message" role="status"></div>
+            </form>
+
+            <form class="card master-form" id="stock-master-form">
+              <h3>Stok ukuran</h3>
+              <input type="hidden" name="id">
+              <div class="field-grid">
+                <label>Seragam<select name="uniformId" id="master-stock-uniform" required></select></label>
+                <label>Ukuran
+                  <select name="size" required>
+                    <option value="S">S</option><option value="M">M</option><option value="L">L</option>
+                    <option value="XL">XL</option><option value="XXL">XXL</option><option value="XXXL">XXXL</option>
+                  </select>
+                </label>
+                <label>Jumlah stok<input name="quantity" type="number" min="0" required></label>
+                <label class="checkbox-field"><input name="active" type="checkbox" checked> Aktif</label>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Simpan stok</button>
+                <button class="table-action" type="reset">Bersihkan</button>
+              </div>
+              <div class="form-message" id="stock-master-message" role="status"></div>
+            </form>
+
+            <form class="card master-form" id="quota-master-form">
+              <h3>Jatah mahasiswa</h3>
+              <input type="hidden" name="id">
+              <div class="field-grid">
+                <label>Mahasiswa<select name="studentId" id="master-quota-student" required></select></label>
+                <label>Seragam<select name="uniformId" id="master-quota-uniform" required></select></label>
+                <label>Kuota total<input name="total" type="number" min="1" required></label>
+                <label>Tahun ajaran<input name="year" id="master-quota-year" pattern="[0-9]{4}/[0-9]{4}" required></label>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit">Simpan jatah</button>
+                <button class="table-action" type="reset">Bersihkan</button>
+              </div>
+              <div class="form-message" id="quota-master-message" role="status"></div>
+            </form>
+          </div>
+          <div class="master-tables">
+            <section><h3>Daftar mahasiswa</h3><div class="table-wrap" id="master-students"></div></section>
+            <section><h3>Katalog seragam</h3><div class="table-wrap" id="master-uniforms"></div></section>
+            <section><h3>Stok ukuran</h3><div class="table-wrap" id="master-stocks"></div></section>
+            <section><h3>Kuota per mahasiswa</h3><div class="table-wrap" id="master-quotas"></div></section>
+          </div>
+        </section>
+
+        <section class="card admin-only admin-module" id="admin-reports" aria-labelledby="admin-reports-title">
+          <div class="dashboard-head">
+            <div>
+              <h2 id="admin-reports-title">Laporan pengambilan</h2>
+            </div>
+            <div class="report-actions">
+              <button class="table-action" id="print-report" type="button">Cetak / Simpan PDF</button>
+              <button class="table-action" id="export-report-csv" type="button">Ekspor CSV</button>
+            </div>
+          </div>
+          <form class="report-filters" id="report-form">
+            <label>Dari tanggal<input type="date" name="from"></label>
+            <label>Sampai tanggal<input type="date" name="to"></label>
+            <label>Seragam<select name="uniformId" id="report-uniform"></select></label>
+            <label>Jurusan
+              <select name="program">
+                <option value="">Semua jurusan</option>
+                <option value="Teknologi Rekayasa Perangkat Lunak">Teknologi Rekayasa Perangkat Lunak</option>
+                <option value="Budidaya Perkebunan Kelapa Sawit">Budidaya Perkebunan Kelapa Sawit</option>
+                <option value="Teknologi Pengolahan Hasil Perkebunan">Teknologi Pengolahan Hasil Perkebunan</option>
+                <option value="Teknologi Produksi Tanaman Perkebunan">Teknologi Produksi Tanaman Perkebunan</option>
+                <option value="Manajemen Logistik">Manajemen Logistik</option>
+              </select>
+            </label>
+            <label>Kelas<input name="class" maxlength="20" placeholder="Semua kelas"></label>
+            <label>Status
+              <select name="status">
+                <option value="">Semua status</option>
+                <option>Menunggu</option><option>Disetujui</option><option>Ditolak</option><option>Diserahkan</option>
+              </select>
+            </label>
+            <button class="button button-primary" type="submit">Tampilkan laporan</button>
+          </form>
+          <div class="print-report-header">
+            <img src="logo-poltek.jpeg" alt="">
+            <div><strong>POLITEKNIK KELAPA SAWIT CITRA WIDYA EDUKASI</strong>
+              <span>REKAPITULASI DISTRIBUSI SERAGAM MAHASISWA</span></div>
+          </div>
+          <div class="report-summary" id="report-summary" role="status" aria-live="polite"></div>
+          <div class="table-wrap" id="report-table"></div>
+          <h3>Rekap stok gudang</h3>
+          <div class="table-wrap" id="stock-report-table"></div>
+          <div class="report-signature">
+            <span>Mengetahui,</span>
+            <strong>Kepala Bagian Logistik / Sarpras</strong>
+            <i>(........................................)</i>
+          </div>
+        </section>
+
+        <section class="card dashboard student-only" id="student-dashboard" aria-labelledby="student-dashboard-title">
+          <div class="dashboard-head">
+            <div>
+              <h2 id="student-dashboard-title">Pengajuan seragam</h2>
+              <p class="dashboard-welcome" id="student-welcome"></p>
+            </div>
+          </div>
+          <div class="quota-overview">
+            <div class="quota-heading">
+              <strong>Jatah seragam tahun ajaran <span id="student-academic-year"></span></strong>
+              <span>Kuota tersisa ditampilkan bersama jumlah yang sedang dipesan.</span>
+            </div>
+            <div class="quota-list" id="student-quota-list"></div>
+          </div>
+          <div class="table-wrap" id="student-table"></div>
+        </section>
+
+        <section class="section student-only" id="pengajuan" aria-labelledby="pengajuan-title">
+          <div class="section-head">
+            <div><h2 id="pengajuan-title">Pengajuan seragam</h2></div>
+            <p class="section-desc">Pilih seragam, ukuran, dan jumlah sesuai kuota serta ketersediaan stok.</p>
+          </div>
+          <div class="content-grid">
+            <form class="card form-card" id="request-form">
+              <div class="card-title">
+                <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-edit"></use></svg></span>
+                <span><strong>Formulir pengajuan</strong><span>Isi informasi dengan benar</span></span>
+              </div>
+              <div class="role-switch" role="group" aria-label="Kategori pemohon">
+                <button class="role-option" type="button" aria-pressed="true">Mahasiswa</button>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="full-name">Nama lengkap mahasiswa</label>
+                  <input id="full-name" name="name" autocomplete="name" maxlength="100" placeholder="Nama sesuai data mahasiswa">
+                </div>
+                <div class="field">
+                  <label for="identity">NIM</label>
+                  <input id="identity" name="identity" maxlength="20" placeholder="Nomor induk mahasiswa">
+                </div>
+                <div class="field">
+                  <label for="study-program">Jurusan</label>
+                  <select id="study-program" name="studyProgram">
+                    <option value="" disabled selected>Pilih program studi</option>
+                    <option value="Teknologi Rekayasa Perangkat Lunak">Teknologi Rekayasa Perangkat Lunak</option>
+                    <option value="Budidaya Perkebunan Kelapa Sawit">Budidaya Perkebunan Kelapa Sawit</option>
+                    <option value="Teknologi Pengolahan Hasil Perkebunan">Teknologi Pengolahan Hasil Perkebunan</option>
+                    <option value="Teknologi Produksi Tanaman Perkebunan">Teknologi Produksi Tanaman Perkebunan</option>
+                    <option value="Manajemen Logistik">Manajemen Logistik</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="student-class">Kelas</label>
+                  <input id="student-class" name="class" maxlength="20" placeholder="Kelas mahasiswa">
+                </div>
+                <div class="field">
+                  <label for="cohort">Angkatan</label>
+                  <input id="cohort" name="cohort" type="number" min="2000" max="2099" placeholder="Angkatan">
+                </div>
+                <div class="field">
+                  <label for="gender">Jenis kelamin</label>
+                  <select id="gender" name="gender">
+                    <option value="" disabled selected>Pilih jenis kelamin</option>
+                    <option value="L">Laki-laki</option><option value="P">Perempuan</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="uniform-name">Seragam</label>
+                  <select id="uniform-name" name="uniform" required>
+                    <option value="" disabled selected>Pilih seragam</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="uniform-size">Ukuran seragam</label>
+                  <select id="uniform-size" name="size" required>
+                    <option value="" disabled selected>Pilih ukuran</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="request-quantity">Jumlah pengambilan</label>
+                  <input id="request-quantity" name="quantity" type="number" min="1" max="5" value="1" required>
+                </div>
+              </div>
+              <p class="form-note">Pengajuan hanya dapat dibuat selama kuota dan stok mencukupi. Simpan kode booking untuk memantau status serta ditunjukkan kepada petugas saat pengambilan.</p>
+              <button class="button button-primary submit-button" type="submit">Kirim Pengajuan <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg></button>
+              <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="side-column">
+              <section class="card steps-card" id="cara-kerja" aria-labelledby="steps-title">
+                <div class="card-title">
+                  <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-list"></use></svg></span>
+                  <span><strong id="steps-title">Cara kerja SIGAP</strong><span>Empat langkah mudah</span></span>
+                </div>
+                <div class="steps">
+                  <div class="step"><span class="step-number">01</span><div><strong>Isi formulir</strong><p>Masukkan identitas dan pilihan ukuran seragammu.</p></div></div>
+                  <div class="step"><span class="step-number">02</span><div><strong>Tunggu konfirmasi</strong><p>Pengajuanmu akan diproses oleh petugas kampus.</p></div></div>
+                  <div class="step"><span class="step-number">03</span><div><strong>Cek status pengajuan</strong><p>Gunakan kode pengajuan untuk memantau status.</p></div></div>
+                  <div class="step"><span class="step-number">04</span><div><strong>Ambil seragam</strong><p>Tunjukkan kode booking kepada petugas logistik kampus.</p></div></div>
+                </div>
+              </section>
+              <section class="card track-card" id="lacak" aria-labelledby="track-title">
+                <div class="card-title">
+                  <span class="stat-icon" aria-hidden="true"><svg class="ui-icon" focusable="false"><use href="#icon-search"></use></svg></span>
+                  <span><strong id="track-title">Lacak pengajuan</strong><span>Masukkan kode pengajuanmu</span></span>
+                </div>
+                <form class="track-row" id="track-form">
+                  <label class="sr-only" for="track-code">Kode pengajuan</label>
+                  <input id="track-code" aria-label="Kode booking" placeholder="Contoh: SRG-202611-0001" required>
+                  <button class="button" type="submit">Lacak</button>
+                </form>
+                <div class="track-result" id="track-result" role="status" aria-live="polite"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner"><span><b>SIGAP</b> · Politeknik Kelapa Sawit Citra Widya Edukasi</span><span>Sistem Informasi Manajemen dan Pengambilan Seragam Mahasiswa.</span></div>
+    </footer>
+  </div>
+  <section class="print-slip" id="print-slip" aria-label="Bukti pengambilan seragam" hidden></section>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net@2.3.4/js/dataTables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.3.4/js/dataTables.bootstrap5.min.js"></script>
+  <script src="src/app.js" defer></script>
+</body>
+</html>

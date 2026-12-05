@@ -1,0 +1,10 @@
+/api/config.php
+/api/config.private.php
+/config.private.php
+/vendor/
+/.env
+/*.zip
+/*.bak
+/*.log
+/.vscode/
+*.tmp
