@@ -1,5 +1,7 @@
 # SIGAP CWE — Sistem Informasi Pengelolaan Seragam
 
+[![PHP CI](https://github.com/bayuekaputra004-tech/sigap-cwe/actions/workflows/php-ci.yml/badge.svg)](https://github.com/bayuekaputra004-tech/sigap-cwe/actions/workflows/php-ci.yml)
+
 SIGAP mengelola pengajuan, kuota tahunan, stok ukuran, verifikasi, dan penyerahan seragam Politeknik Kelapa Sawit Citra Widya Edukasi. Mahasiswa memakai portal layanan dan kode booking; Admin Logistik mengelola data kampus, memproses pengajuan, mengonfirmasi serah terima, serta mencetak atau mengekspor laporan.
 
 ## Teknologi dan kebutuhan

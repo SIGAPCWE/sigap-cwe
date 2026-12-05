@@ -8,3 +8,7 @@
 /*.log
 /.vscode/
 *.tmp
+*.swo
+*.swp
+.DS_Store
+Thumbs.db

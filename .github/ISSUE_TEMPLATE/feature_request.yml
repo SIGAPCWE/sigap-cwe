@@ -1,0 +1,26 @@
+name: Permintaan fitur
+description: Usulkan fitur atau peningkatan SIGAP
+title: "[FITUR] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah atau kebutuhan
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Usulan solusi
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatif yang sudah dipertimbangkan
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Kriteria penerimaan
+      placeholder: Jelaskan hasil yang dapat diuji.

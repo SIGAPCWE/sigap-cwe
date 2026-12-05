@@ -1,0 +1,44 @@
+name: Laporan bug
+description: Laporkan perilaku yang tidak sesuai pada SIGAP
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Ringkasan masalah
+      description: Jelaskan bug secara singkat.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Langkah reproduksi
+      placeholder: |
+        1. Login sebagai ...
+        2. Buka ...
+        3. Pilih ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Perilaku yang diharapkan
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Perilaku aktual
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Lingkungan
+      placeholder: PHP, MySQL/MariaDB, browser, dan versi OS
+  - type: textarea
+    id: sensitive
+    attributes:
+      label: Catatan privasi
+      description: Jangan lampirkan password, NIM, nama mahasiswa, atau data personal nyata.
