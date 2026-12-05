@@ -53,6 +53,28 @@ Repository bersifat privat. Tambahkan anggota tim melalui **GitHub → Settings 
 - Jangan upload kredensial, dump database berisi data mahasiswa, file `.env`, backup, atau konfigurasi privat.
 - Uji perubahan secara lokal lalu lakukan review sebelum merge ke branch utama.
 
+### Menyiapkan anggota tim
+
+Pemilik repository dapat mengundang anggota dari GitHub CLI:
+
+```powershell
+gh auth login
+gh api repos/bayuekaputra004-tech/sigap-cwe/collaborators/USERNAME -X PUT -f permission=push
+```
+
+Ganti `USERNAME` dengan username GitHub anggota tim. Undangan harus diterima oleh anggota sebelum repository dapat dikloning sebagai kolaborator. Anggota yang hanya perlu mereview dapat diberi hak `pull`.
+
+### VS Code Live Share
+
+Ekstensi Live Share sudah disiapkan pada perangkat pemilik proyek. Di VS Code:
+
+1. Buka proyek SIGAP.
+2. Pilih **Live Share** pada status bar atau Command Palette.
+3. Login menggunakan Microsoft atau GitHub.
+4. Pilih **Share** untuk membuat sesi dan kirim tautan Live Share kepada anggota tim.
+
+Live Share cocok untuk debugging atau pairing singkat. Gunakan GitHub untuk perubahan berkelanjutan, review, dan riwayat kode.
+
 ## Instalasi baru / XAMPP
 
 1. **Backup terlebih dahulu** jika server sudah mempunyai data SIGAP. Jangan mengimpor skema baru ke database operasional lama.
