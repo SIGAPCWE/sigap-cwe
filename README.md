@@ -10,6 +10,49 @@ SIGAP mengelola pengajuan, kuota tahunan, stok ukuran, verifikasi, dan penyeraha
 - Browser modern. Bootstrap 5, SweetAlert2, dan DataTables dimuat dari CDN; antarmuka dasar tetap menggunakan CSS proyek.
 - XLSX memerlukan ekstensi PHP `zip` dan SimpleXML. CSV dapat digunakan tanpa ekstensi tersebut.
 
+## Kolaborasi tim melalui GitHub
+
+Repository tim: <https://github.com/bayuekaputra004-tech/sigap-cwe>
+
+Repository bersifat privat. Tambahkan anggota tim melalui **GitHub → Settings → Collaborators** atau organisasi pemilik repository, lalu kirim undangan dari akun masing-masing.
+
+### Persiapan laptop anggota tim
+
+1. Pasang Git, PHP 8.1+, MySQL/MariaDB, dan VS Code.
+2. Install ekstensi VS Code yang membantu: `PHP Intelephense`, `PHP Debug`, dan `GitLens` bila diperlukan.
+3. Clone repository:
+
+   ```powershell
+   git clone https://github.com/bayuekaputra004-tech/sigap-cwe.git
+   cd sigap-cwe
+   code .
+   ```
+
+4. Salin `api/config.private.example.php` ke lokasi privat di luar document root. Jangan commit file berisi username/password database.
+5. Buat database staging bersama atau database lokal masing-masing:
+
+   ```sql
+   CREATE DATABASE sigap_cwe CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+   Impor `database.sql` dan tambahkan satu admin lokal menggunakan `scripts/create_admin.php`.
+6. Jalankan aplikasi dari terminal VS Code:
+
+   ```powershell
+   & 'C:\xampp\php\php.exe' -S 127.0.0.1:8000 -t 'C:\path\ke\sigap-cwe'
+   ```
+
+   Buka `http://127.0.0.1:8000/sigap.html`.
+
+### Alur branch dan sinkronisasi
+
+- Jangan commit langsung ke branch utama.
+- Buat branch per tugas, misalnya `fitur/laporan-bulanan` atau `perbaikan/login-mobile`.
+- Sebelum memulai pekerjaan, jalankan `git pull --rebase`.
+- Saat selesai, commit perubahan, push branch, lalu buat Pull Request di GitHub.
+- Jangan upload kredensial, dump database berisi data mahasiswa, file `.env`, backup, atau konfigurasi privat.
+- Uji perubahan secara lokal lalu lakukan review sebelum merge ke branch utama.
+
 ## Instalasi baru / XAMPP
 
 1. **Backup terlebih dahulu** jika server sudah mempunyai data SIGAP. Jangan mengimpor skema baru ke database operasional lama.
