@@ -43,13 +43,14 @@ if (PHP_SAPI !== 'cli') {
     $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
         (($isForwardedProto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') !== '' &&
             strtolower(trim(explode(',', (string) $isForwardedProto)[0])) === 'https');
-    if ($isHttps) {
+    $forceSecureCookies = !empty($config['force_secure_cookies']);
+    if ($isHttps || $forceSecureCookies) {
         header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
     }
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => '/',
-        'secure' => $isHttps,
+        'secure' => $isHttps || $forceSecureCookies,
         'httponly' => true,
         'samesite' => 'Strict',
     ]);

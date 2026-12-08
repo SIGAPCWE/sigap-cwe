@@ -148,7 +148,8 @@ Unggahan maksimal 5 MB dan 1.000 mahasiswa per berkas. Nilai `jenis_kelamin` ada
 3. Unggah file aplikasi (HTML, `src/`, `api/`, `scripts/`, dan aset gambar) ke document root aplikasi. Sertakan `api/config.php`, yaitu loader tanpa kredensial; jangan unggah dump/backup atau konfigurasi privat. Atur `SIGAP_CONFIG_PATH` ke file konfigurasi PHP di luar document root jika panel mendukung environment variables. Jika tidak, letakkan `sigap-config.php` satu tingkat di atas document root; loader mendeteksinya otomatis. Isi file privat berdasarkan `api/config.private.example.php`.
 4. Set `SIGAP_FORCE_SECURE_COOKIES=true` setelah HTTPS sudah aktif. Biarkan `SIGAP_ALLOW_SELF_REGISTRATION=false` untuk produksi kampus; admin membuat akun mahasiswa terverifikasi melalui data master/impor.
 5. Buat admin pertama dari CLI tepercaya menggunakan `scripts/create_admin.php` setelah aplikasi membaca konfigurasi privat. Gunakan password acak unik minimal 12 karakter. Jangan membuka skrip administrasi atau menyimpan password awal di chat.
-6. Sebelum DNS/publikasi, uji login admin dan mahasiswa, izin akses, impor, stok/kuota, persetujuan/penolakan, penyerahan atomik, laporan, HTTPS/cookie, backup dan pemulihan pada staging. Isi stok serta kuota operasional kampus sesudah verifikasi data.
+6. Jalankan pemeriksaan pra-publikasi dari CLI: `php scripts/release_check.php`. Nilai pemakaian lokal harus diperbaiki bila ada indikator `[GAGAL]`; pemeriksaan ini membutuhkan konfigurasi database yang aktif.
+7. Sebelum DNS/publikasi, uji login admin dan mahasiswa, izin akses, impor, stok/kuota, persetujuan/penolakan, penyerahan atomik, laporan, HTTPS/cookie, backup dan pemulihan pada staging. Isi stok serta kuota operasional kampus sesudah verifikasi data.
 
 ### Instalasi khusus cPanel
 

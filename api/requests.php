@@ -103,9 +103,18 @@ if ($method === 'POST') {
         );
         $stockQuery->execute(['id' => $stockId]);
         $stock = $stockQuery->fetch();
+        $reservedQuery = $pdo->prepare(
+            "SELECT COALESCE(SUM(jumlah_ambil), 0)
+             FROM transaksi_pengambilan
+             WHERE id_stok = :stock_id
+               AND status_pengajuan IN ('Menunggu', 'Disetujui')"
+        );
+        $reservedQuery->execute(['stock_id' => $stockId]);
+        $reservedQuantity = (int) $reservedQuery->fetchColumn();
         if (
             !$stock || (int) $stock['id_seragam'] !== (int) $quota['id_seragam'] ||
-            $stock['status_aktif'] !== 'Aktif' || (int) $stock['jumlah_stok'] < $quantity
+            $stock['status_aktif'] !== 'Aktif' ||
+            (int) $stock['jumlah_stok'] - $reservedQuantity < $quantity
         ) {
             $pdo->rollBack();
             respond(['error' => 'Stok ukuran tidak aktif atau jumlahnya tidak mencukupi.'], 409);

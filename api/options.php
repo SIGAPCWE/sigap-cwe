@@ -8,8 +8,8 @@ $year = active_academic_year();
 
 $quotaQuery = $pdo->prepare(
     "SELECT q.id_jatah, q.id_seragam, k.nama_seragam, q.kuota_total, q.kuota_terpakai,
-            COUNT(CASE WHEN t.status_pengajuan IN ('Menunggu', 'Disetujui')
-                       THEN t.id_transaksi END) AS dipesan
+            COALESCE(SUM(CASE WHEN t.status_pengajuan IN ('Menunggu', 'Disetujui')
+                              THEN t.jumlah_ambil ELSE 0 END), 0) AS dipesan
      FROM jatah_mahasiswa q
      JOIN seragam_katalog k ON k.id_seragam = q.id_seragam
      LEFT JOIN transaksi_pengambilan t ON t.id_jatah = q.id_jatah
@@ -21,19 +21,27 @@ $quotaQuery->execute(['student_id' => $user['id'], 'year' => $year]);
 $quotaRows = $quotaQuery->fetchAll();
 $quotas = [];
 foreach ($quotaRows as $row) {
+    $reserved = (int) $row['dipesan'];
+    $used = (int) $row['kuota_terpakai'];
     $quotas[] = [
         'id' => (int) $row['id_jatah'],
         'uniform' => $row['nama_seragam'],
         'total' => (int) $row['kuota_total'],
-        'used' => (int) $row['kuota_terpakai'],
-        'reserved' => (int) $row['dipesan'],
-        'remaining' => max(0, (int) $row['kuota_total'] - (int) $row['kuota_terpakai']),
+        'used' => $used,
+        'reserved' => $reserved,
+        'remaining' => max(0, (int) $row['kuota_total'] - $used - $reserved),
     ];
 }
 
 $stockQuery = $pdo->prepare(
     "SELECT s.id_stok, s.id_seragam, s.ukuran, s.jumlah_stok, s.status_aktif,
             k.nama_seragam, k.jenis_seragam, q.id_jatah,
+            COALESCE((
+              SELECT SUM(t.jumlah_ambil)
+              FROM transaksi_pengambilan t
+              WHERE t.id_stok = s.id_stok
+                AND t.status_pengajuan IN ('Menunggu', 'Disetujui')
+            ), 0) AS reserved_quantity,
             EXISTS (
               SELECT 1 FROM transaksi_pengambilan t
               WHERE t.id_jatah = q.id_jatah
@@ -59,7 +67,9 @@ foreach ($stockQuery->fetchAll() as $row) {
         'name' => $row['nama_seragam'],
         'type' => $row['jenis_seragam'],
         'size' => $row['ukuran'],
-        'available' => $row['jumlah_stok'] === null ? 0 : (int) $row['jumlah_stok'],
+        'available' => $row['jumlah_stok'] === null
+            ? 0
+            : max(0, (int) $row['jumlah_stok'] - (int) $row['reserved_quantity']),
         'active' => $row['status_aktif'] === 'Aktif',
         'hasActiveRequest' => (bool) $row['has_active_request'],
     ];
